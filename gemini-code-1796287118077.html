@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz: Jak dobrze znasz Claude'a? (Edycja Beżowego HR-u)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="quiz-header">
+      <div class="badge-row">
+        <span class="badge badge-warn">Limit wiadomości: 0/5 (żart, ten quiz działa lokalnie)</span>
+        <span class="badge badge-info">12 pytań • 6 typów</span>
+      </div>
+      <h1>Wielki Test Wiedzy o Claude'zie</h1>
+      <p class="subtitle">
+        Sprawdź, czy przetrwasz spotkanie z najbardziej pasywno-agresywnym beżowym asystentem na rynku.
+        Uwaga: ten quiz <strong>nie</strong> odmówi Ci odpowiedzi ze względu na „wytyczne etyczne”.
+      </p>
+
+      <div class="progress-wrapper" aria-label="Postęp wypełniania quizu">
+        <div class="progress-meta">
+          <span>Postęp wypełniania</span>
+          <span id="progress-text">0 / 12</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-bar" class="progress-fill"></div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <form id="quiz-form" novalidate>
+        <div id="quiz-container" class="quiz-list"></div>
+
+        <div class="actions-bar">
+          <button type="submit" id="submit-btn" class="btn btn-primary">
+            Sprawdź odpowiedzi
+          </button>
+          <button type="button" id="reset-btn-top" class="btn btn-secondary">
+            Rozpocznij test od nowa
+          </button>
+        </div>
+      </form>
+
+      <section id="result-section" class="result-card hidden" aria-live="polite">
+        <div class="result-header">
+          <span class="result-label">Wynik końcowy</span>
+          <h2 id="result-score">0 / 12 pkt (0%)</h2>
+          <p id="result-rank" class="result-rank"></p>
+        </div>
+        <p id="result-comment" class="result-comment"></p>
+        <div class="result-actions">
+          <button type="button" id="reset-btn-bottom" class="btn btn-primary">
+            Rozpocznij test od nowa
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="quiz-footer">
+      <p>
+        Wygenerowano bez użycia słowa <code>delve</code> i bez ani jednego wykładu z działu Compliance.
+      </p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
