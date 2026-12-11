@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Interaktywny quiz o ekosystemie Claude AI i firmie Anthropic — 12 pytań, 5 typów zadań, automatyczne sprawdzanie i szczegółowe wyjaśnienia." />
+  <title>Claude AI — Interaktywny Quiz Wiedzy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- Top Navigation Bar -->
+    <header class="topbar">
+      <div class="brand" id="brand-home" role="button" tabindex="0" aria-label="Powrót na ekran startowy">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26" fill="none">
+            <path d="M16 2.5L18.4 11.4L25.5 6.5L20.6 13.6L29.5 16L20.6 18.4L25.5 25.5L18.4 20.6L16 29.5L13.6 20.6L6.5 25.5L11.4 18.4L2.5 16L11.4 13.6L6.5 6.5L13.6 11.4L16 2.5Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <span class="brand-title">Claude Quiz</span>
+          <span class="brand-subtitle">Ekosystem Anthropic</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" id="restart-header-btn" class="icon-btn hidden" title="Rozpocznij test od nowa" aria-label="Rozpocznij test od nowa">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+          <span class="btn-label-sm">Od nowa</span>
+        </button>
+
+        <button type="button" id="theme-toggle-btn" class="icon-btn" title="Przełącz motyw jasny / ciemny" aria-label="Przełącz motyw kolorystyczny">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-container">
+
+      <!-- SCREEN 1: START -->
+      <section id="start-screen" class="screen active" aria-labelledby="hero-heading">
+        <div class="hero-card card">
+          <div class="pill-badge">
+            <span class="pill-dot"></span>
+            12 pytań &bull; 5 typów zadań &bull; Edycja 2026
+          </div>
+
+          <h1 id="hero-heading" class="hero-title">
+            Jak dobrze znasz <span class="accent-text">Claude AI</span> i ekosystem Anthropic?
+          </h1>
+
+          <p class="hero-lead">
+            Sprawdź swoją wiedzę o historii Anthropic, rodzinie modeli Claude (Haiku, Sonnet, Opus, Fable),
+            Constitutional AI, protokole MCP, Artifacts oraz Claude Code. Każda odpowiedź jest sprawdzana
+            automatycznie wraz ze szczegółowym wyjaśnieniem.
+          </p>
+
+          <div class="feature-grid">
+            <div class="feature-item">
+              <div class="feature-icon" aria-hidden="true">01</div>
+              <div>
+                <h3>5 typów pytań</h3>
+                <p>Jednokrotny i wielokrotny wybór, Prawda/Fałsz, dopasowanie par oraz odpowiedź tekstowa.</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon" aria-hidden="true">02</div>
+              <div>
+                <h3>Natychmiastowy feedback</h3>
+                <p>Automatyczna weryfikacja odpowiedzi z konkretnym wyjaśnieniem merytorycznym po każdym pytaniu.</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon" aria-hidden="true">03</div>
+              <div>
+                <h3>Szczegółowy raport</h3>
+                <p>Statystyki według kategorii, czas rozwiązania, zapis rekordu oraz pełny przegląd pytań na końcu.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="start-options">
+            <label class="toggle-control" for="shuffle-toggle">
+              <input type="checkbox" id="shuffle-toggle" />
+              <span class="toggle-track" aria-hidden="true">
+                <span class="toggle-thumb"></span>
+              </span>
+              <span class="toggle-label">Losowa kolejność pytań</span>
+            </label>
+
+            <div id="best-score-chip" class="best-score-chip hidden" aria-live="polite">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+                <path d="M4 22h16" />
+                <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+                <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+                <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+              </svg>
+              <span>Twój rekord: <strong id="best-score-value">0/12</strong></span>
+            </div>
+          </div>
+
+          <div class="start-actions">
+            <button type="button" id="start-btn" class="btn btn-primary btn-lg">
+              <span>Rozpocznij quiz</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 2: QUIZ -->
+      <section id="quiz-screen" class="screen" aria-live="polite">
+        <div class="quiz-hud">
+          <div class="hud-top">
+            <div class="hud-meta">
+              <span class="hud-counter" id="question-counter">Pytanie 1 z 12</span>
+              <span class="hud-sep" aria-hidden="true">&bull;</span>
+              <span class="hud-category" id="question-category">Historia</span>
+            </div>
+
+            <div class="hud-stats">
+              <span class="stat-pill" title="Czas trwania testu">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+                <span id="timer-display">00:00</span>
+              </span>
+              <span class="stat-pill stat-pill-accent" title="Aktualny wynik">
+                Wynik: <strong id="live-score">0</strong>
+              </span>
+            </div>
+          </div>
+
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="12" aria-valuenow="1" id="progress-bar-container">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+
+        <article class="quiz-card card" id="question-card">
+          <div class="question-header">
+            <span class="type-badge" id="question-type-badge">Jednokrotny wybór</span>
+            <span class="keyboard-hint" id="keyboard-hint">Skróty: 1–4 wybór, Enter zatwierdź</span>
+          </div>
+
+          <h2 class="question-text" id="question-text"></h2>
+          <p class="question-instruction" id="question-instruction"></p>
+
+          <!-- Dynamic Answer Area -->
+          <div id="answer-area" class="answer-area"></div>
+
+          <!-- Feedback & Explanation Box -->
+          <div id="feedback-box" class="feedback-box hidden" role="status" aria-live="polite">
+            <div class="feedback-header">
+              <span class="feedback-icon" id="feedback-icon" aria-hidden="true"></span>
+              <strong class="feedback-title" id="feedback-title"></strong>
+            </div>
+            <p class="feedback-explanation" id="feedback-explanation"></p>
+          </div>
+
+          <!-- Action Footer -->
+          <div class="quiz-actions">
+            <button type="button" id="check-btn" class="btn btn-primary" disabled>
+              Sprawdź odpowiedź
+            </button>
+            <button type="button" id="next-btn" class="btn btn-primary hidden">
+              <span id="next-btn-label">Następne pytanie</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <!-- SCREEN 3: RESULTS -->
+      <section id="result-screen" class="screen" aria-labelledby="result-heading">
+        <div class="result-card card">
+          <div class="result-hero">
+            <div class="score-ring-wrapper" aria-label="Wykres procentowy wyniku">
+              <svg class="score-ring" viewBox="0 0 140 140" width="140" height="140">
+                <circle class="score-ring-bg" cx="70" cy="70" r="58" />
+                <circle class="score-ring-progress" id="score-ring-progress" cx="70" cy="70" r="58" />
+              </svg>
+              <div class="score-ring-text">
+                <span class="score-percent" id="result-percent">0%</span>
+                <span class="score-fraction" id="result-fraction">0 / 12</span>
+              </div>
+            </div>
+
+            <div class="result-summary">
+              <span class="rank-badge" id="result-rank">Ranga</span>
+              <h2 id="result-heading" class="result-title">Podsumowanie quizu</h2>
+              <p class="result-message" id="result-message"></p>
+
+              <div class="result-metrics">
+                <div class="metric-box">
+                  <span class="metric-label">Poprawne</span>
+                  <strong class="metric-value text-success" id="metric-correct">0</strong>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-label">Błędne</span>
+                  <strong class="metric-value text-error" id="metric-wrong">0</strong>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-label">Czas</span>
+                  <strong class="metric-value" id="metric-time">00:00</strong>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-label">Rekord</span>
+                  <strong class="metric-value text-accent" id="metric-best">0/12</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category Breakdown -->
+          <div class="breakdown-section">
+            <h3 class="section-subtitle">Skuteczność według kategorii</h3>
+            <div id="category-breakdown" class="category-breakdown"></div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="result-actions">
+            <button type="button" id="retry-btn" class="btn btn-primary btn-lg">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                <path d="M3 3v5h5" />
+              </svg>
+              <span>Rozpocznij test od nowa</span>
+            </button>
+            <button type="button" id="home-btn" class="btn btn-secondary btn-lg">
+              Ekran startowy
+            </button>
+          </div>
+        </div>
+
+        <!-- Detailed Review of Answers -->
+        <div class="review-section card">
+          <div class="review-header">
+            <div>
+              <h3 class="section-subtitle">Przegląd wszystkich odpowiedzi</h3>
+              <p class="review-caption">Sprawdź udzielone odpowiedzi oraz pełne wyjaśnienia.</p>
+            </div>
+            <div class="filter-pills" role="tablist" aria-label="Filtruj odpowiedzi">
+              <button type="button" class="filter-pill active" data-filter="all" role="tab" aria-selected="true">Wszystkie</button>
+              <button type="button" class="filter-pill" data-filter="correct" role="tab" aria-selected="false">Poprawne</button>
+              <button type="button" class="filter-pill" data-filter="wrong" role="tab" aria-selected="false">Błędne</button>
+            </div>
+          </div>
+
+          <div id="review-list" class="review-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Interaktywny quiz edukacyjny o <strong>Claude AI (Anthropic)</strong> &bull; Zbudowany w czystym HTML, CSS i JavaScript</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
